@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Свадьба Ильи и Альбины</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+@font-face {
+    font-family: 'Betmo Regular';
+    src: url('fonts/Betmo-Regular-Cyr.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Patriciana';
+    src: url('fonts/Patriciana.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+  margin: 0;
+  font-family: 'Patriciana', sans-serif;
+  background: #f8f8f8;
+  color: #2a2a2a;
+}
+
+h1,h2 {
+  font-family: 'Patriciana', serif;
+  1letter-spacing: 1px;
+}
+
+section {
+  padding: 80px 20px;
+  max-width: 900px;
+  margin: auto;
+}
+
+/* HERO С ФОНОМ */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 140px 20px;
+  1overflow: hidden;
+  color: #111;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('title-img.jpg') center/cover no-repeat;
+  opacity: 0.9;
+  z-index: 0;
+
+  transform: rotate(10deg) scale(1.2);
+  transition: transform 3s ease;
+  transform-origin: center;
+}
+
+.hero.rotated::before {
+  transform: rotate(0deg) scale(1);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.0);
+  z-index: 0;
+}
+
+.hero-content {
+    animation: slideDown 2.4s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero * {
+  font-family: 'Patriciana', Arial, sans-serif;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: 48px;
+}
+
+.date {
+  margin-top: 15px;
+  font-size: 20px;
+  opacity: 0.7;
+}
+
+/* COUNTDOWN */
+.countdown {
+  margin-top: 40px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.time-box {
+  text-align: center;
+}
+
+.time-box span {
+  display: block;
+}
+
+.time-box .num {
+  font-size: 36px;
+  font-weight: 500;
+}
+
+.time-box .label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  opacity: 0.6;
+}
+
+/* ИНФО БЛОКИ */
+.info-block {
+  1background: white;
+  padding: 5px;
+  border-radius: 16px;
+  1box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+  text-align: center;
+}
+
+.info-title {
+  font-size: 32px;
+  margin-bottom: 25px;
+}
+
+.info-text {
+  font-size: 20px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+/* PROGRAM */
+.program li {
+  list-style: none;
+  padding: 16px 0;
+  border-bottom: 1px solid #eaeaea;
+  display: flex;
+  gap: 20px;
+}
+
+.program .time {
+  font-weight: 600;
+  font-size: 20px;
+  min-width: 70px;
+}
+
+/* MAP */
+.map iframe {
+  width: 100%;
+  height: 420px;
+  border: none;
+  border-radius: 12px;
+}
+
+/* FORM FULLSCREEN BACKGROUND */
+.form-wrapper {
+  position: relative;
+  min-height: 100vh;
+  1width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.form-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('form-img.jpg') center/cover no-repeat;
+  opacity: 0.3;
+}
+
+.form-wrapper::after {
+  content: none;
+}
+
+.form-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 500px;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  backdrop-filter: blur(1px);
+}
+
+/* FORM */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input, textarea {
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 20px;
+  background: white;
+  font-family: 'Patriciana', Arial, sans-serif;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+  opacity: 0.8;
+}
+
+/* RADIO */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.radio-group input {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #888;
+}
+
+.radio-group input:checked {
+  background: #888;
+}
+
+/* CHECKBOX (без галочки) */
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox-group input {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #888;
+}
+
+.checkbox-group input:checked {
+  background: #888;
+}
+
+/* BUTTON */
+button {
+  padding: 14px;
+  border: none;
+  background: #896a51e6;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Patriciana', Arial, sans-serif;
+}
+
+button:hover {
+  background: #896a51;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 40px;
+  color: #777;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+  from {opacity:0; transform:translateY(30px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+.fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s;
+}
+
+.fade.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:600px){
+  .hero h1 { font-size: 32px; }
+  .countdown { gap: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+	<div class="hero-content">
+	  <h1>Илья & Альбина</h1>
+	  <div class="date">10 июля 2026 • 15:30</div>
+
+	  <div class="countdown">
+		<div class="time-box">
+		  <span class="num" id="days">0</span>
+		  <span class="label">ДНЕЙ</span>
+		</div>
+		<div class="time-box">
+		  <span class="num" id="hours">0</span>
+		  <span class="label">ЧАСОВ</span>
+		</div>
+		<div class="time-box">
+		  <span class="num" id="minutes">0</span>
+		  <span class="label">МИНУТ</span>
+		</div>
+		<div class="time-box">
+		  <span class="num" id="seconds">0</span>
+		  <span class="label">СЕКУНД</span>
+		</div>
+	  </div>
+	</div>
+</section>
+
+
+<!-- БЛОК 1 -->
+<section class="fade">
+  <div class="info-block">
+    <div class="info-title" style="font-family: 'Betmo Regular', Arial, sans-serif; font-size: 40px;">Дорогие родные и близкие!</div>
+    <div class="info-text">
+Мы рады сообщить Вам, что 10.07.2026 состоится самое главное торжество в нашей жизни ⎯ день нашей свадьбы!
+Приглашаем Вас разделить с нами радость этого незабываемого дня.
+
+10.07.2026 в 15:30
+ЗАГС пер. Св. Иннокентия, 6
+    </div>
+  </div>
+</section>
+
+<!-- БЛОК 2 -->
+<section class="fade">
+  <div class="info-block">
+    <div class="info-title">Пожелания по подаркам</div>
+    <div class="info-text">
+Ваше присутствие в день нашей свадьбы - самый значимый подарок для нас!
+⎯
+Мы понимаем, что дарить цветы на свадьбу - это традиция, но мы не сможем насладиться их красотой в полной мере...
+Будем рады любой другой альтернативе (вино или в денежном эквиваленте).
+    </div>
+  </div>
+</section>
+
+<section class="fade">
+  <h2 style="text-align:center;">Программа дня</h2>
+  <ul class="program">
+    <li><span class="time">15:30</span> Торжественная регистрация брака</li>
+    <li><span class="time">16:30</span> Сбор гостей</li>
+    <li><span class="time">17:00</span> Начало праздничного банкета</li>
+    <li><span class="time">23:00</span> Завершение вечера</li>
+  </ul>
+</section>
+
+<section class="map fade">
+  <iframe src="https://yandex.ru/map-widget/v1/?ll=127.523704%2C50.259343&z=14&pt=127.523704,50.259343,pm2rdm"></iframe>
+</section>
+
+<section class="form-wrapper">
+  <div class="form-container">
+    <h2 style="text-align:center;">Анкета гостя</h2>
+
+    <form>
+      <input type="text" placeholder="Фамилия и имя" required>
+
+      <div>
+        <p><strong>Сможете ли присутствовать на нашем торжестве?</strong></p>
+        <div class="radio-group">
+          <label><input type="radio" name="attend"> Буду присутствовать</label>
+          <label><input type="radio" name="attend"> К сожалению, не смогу присутствовать</label>
+        </div>
+      </div>
+
+      <div>
+        <p><strong>Какие напитки вы предпочитаете?</strong></p>
+        <div class="checkbox-group">
+          <label><input type="checkbox"> Красное вино</label>
+          <label><input type="checkbox"> Белое вино</label>
+          <label><input type="checkbox"> Шампанское</label>
+          <label><input type="checkbox"> Виски / коньяк</label>
+          <label><input type="checkbox"> Водка</label>
+          <label><input type="checkbox"> Безалкогольные напитки</label>
+        </div>
+      </div>
+
+      <textarea placeholder="Комментарий (если есть)"></textarea>
+
+      <button type="submit">Отправить</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  Альбина +7-924-848-92-60
+</footer>
+
+<script>
+const targetDate = new Date("2026-07-10T15:30:00").getTime();
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const diff = targetDate - now;
+
+  if (diff <= 0) return;
+
+  document.getElementById("days").textContent = Math.floor(diff / (1000*60*60*24));
+  document.getElementById("hours").textContent = Math.floor((diff/(1000*60*60))%24);
+  document.getElementById("minutes").textContent = Math.floor((diff/(1000*60))%60);
+  document.getElementById("seconds").textContent = Math.floor((diff/1000)%60);
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+/* scroll animation */
+const faders = document.querySelectorAll('.fade');
+
+function showOnScroll() {
+  faders.forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+      el.classList.add('visible');
+    }
+  });
+}
+
+window.addEventListener('scroll', showOnScroll);
+showOnScroll();
+
+window.addEventListener("load", () => {
+  document.querySelector(".hero").classList.add("rotated");
+  //document.querySelector('.hero *').classList.add('visible');
+});
+</script>
+
+</body>
+</html>
